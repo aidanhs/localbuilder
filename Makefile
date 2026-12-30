@@ -14,7 +14,7 @@ install: local.tar.gz
 	cd $$HOME && tar xf $$(cd -)/$<
 
 deploy: local.tar.gz
-	rsync -av --progress $< aidanhs.com:/var/www/aidanhs/$<
+	rsync -av --progress $< aidanhs.com:~/work/srv/config/www/$<
 
 local.tar.gz: Dockerfile fuse-overlayfs pkg2appimage.patch fuse-overlayfs.patch $(shell find scripts systemd -type f)
 	tar -c -f - $^ | docker build --tag localbuilder -

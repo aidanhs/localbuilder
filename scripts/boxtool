@@ -28,6 +28,7 @@ elif [ "$1" = updfrom ]; then
     shift
     if [ "$#" != 1 ]; then
         echo "Need a tar to update from"
+        exit 1
     fi
     rm -rf ~/local
     tar -C ~ -xf "$1"
